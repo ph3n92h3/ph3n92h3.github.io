@@ -8,17 +8,17 @@ hide:
 
 Compare text word by word and merge changes by block. Text is processed locally in your browser.
 
-<div class="diffchecker" data-diffchecker>
+<div class="text-tool diffchecker" data-diffchecker>
   <button type="button" class="md-button dc-navigation-toggle" data-action="navigation" aria-expanded="true">Hide navigation</button>
   <form>
     <div class="dc-editors">
       <div>
         <label for="dc-original">Original text</label>
-        <textarea id="dc-original" spellcheck="false" placeholder="Paste the original text here…" aria-describedby="dc-hint"></textarea>
+        <textarea id="dc-original" class="text-tool-input" spellcheck="false" placeholder="Paste the original text here…" aria-describedby="dc-hint"></textarea>
       </div>
       <div>
         <label for="dc-changed">Changed text</label>
-        <textarea id="dc-changed" spellcheck="false" placeholder="Paste the changed text here…" aria-describedby="dc-hint"></textarea>
+        <textarea id="dc-changed" class="text-tool-input" spellcheck="false" placeholder="Paste the changed text here…" aria-describedby="dc-hint"></textarea>
       </div>
     </div>
     <div class="dc-options">
@@ -43,7 +43,7 @@ Compare text word by word and merge changes by block. Text is processed locally 
       <div class="dc-result-head"><span>Original</span><span>Changed</span></div>
       <div class="dc-result-body">
         <div class="dc-comparison" tabindex="0" role="region" aria-label="Synchronized text comparison"></div>
-        <nav class="dc-overview" aria-label="Change overview" hidden></nav>
+        <nav class="text-tool-overview dc-overview" aria-label="Change overview" hidden></nav>
       </div>
     </div>
   </div>

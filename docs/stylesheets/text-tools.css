@@ -1,0 +1,27 @@
+.md-main__inner:has(.text-tool), .md-content:has(.text-tool) { max-width: none; }
+.md-main__inner:has(.text-tool) .md-sidebar--secondary { display: none; }
+.md-content:has(.text-tool) { flex: 1; min-width: 0; }
+
+.text-tool [hidden] { display: none; }
+.text-tool .md-button { cursor: pointer; }
+.text-tool .md-button:disabled { opacity: .45; cursor: default; }
+.text-tool :is(textarea, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.text-tool-input {
+  color: var(--md-default-fg-color);
+  font: .75rem/var(--text-tool-line-height, 1.6) var(--md-code-font-family, monospace);
+  tab-size: 4;
+}
+
+.text-tool-overview::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: var(--text-tool-view-top, 0%);
+  height: var(--text-tool-view-height, 100%);
+  border-radius: .12rem;
+  pointer-events: none;
+}

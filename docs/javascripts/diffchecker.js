@@ -367,10 +367,7 @@
     }
   }
 
-  function init() {
-    const root = document.querySelector("[data-diffchecker]");
-    if (!root || root.dataset.ready) return;
-    root.dataset.ready = "true";
+  window.textTools.mount("[data-diffchecker]", root => {
     const form = root.querySelector("form");
     const original = root.querySelector("#dc-original");
     const changed = root.querySelector("#dc-changed");
@@ -401,13 +398,10 @@
     }
 
     function updateViewport() {
-      const height = Math.max(1, output.scrollHeight);
-      overview.style.setProperty("--dc-view-top", `${100 * output.scrollTop / height}%`);
-      overview.style.setProperty("--dc-view-height", `${100 * output.clientHeight / height}%`);
+      window.textTools.updateOverview(overview, output);
     }
 
     function drawOverview() {
-      if (!root.isConnected) { resize.disconnect(); events.abort(); return; }
       overview.hidden = !comparison?.changes.length;
       if (overview.hidden || results.hidden) { overview.replaceChildren(); return; }
       const current = overview.querySelector("[aria-current]")?.dataset.go;
@@ -581,9 +575,9 @@
         output.focus({ preventScroll: true });
       }
     });
-  }
-
-  if (typeof document$ !== "undefined") document$.subscribe(init);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+    return () => {
+      resize.disconnect();
+      events.abort();
+    };
+  });
 })();
